@@ -115,6 +115,8 @@ button#cn{flex:1;background:rgba(0,0,0,.07);color:var(--ink);border:1px solid #f
 <div class="r2 acts"><button id="cn" onclick="cs()">Renunță</button><button id="add">Salvează</button></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://serbaniulian-cmd.github.io/hub/hub-auth.js"></script>
 <script>
 const FB={apiKey:"AIzaSyAjeAsbobu56M2O7BIjLEut9hvLygmOftc",authDomain:"masina-dd006.firebaseapp.com",projectId:"masina-dd006",storageBucket:"masina-dd006.firebasestorage.app",messagingSenderId:"725022799779",appId:"1:725022799779:web:4e69ac03a145006edfcc16"};
 let S={charges:[],stations:[{n:"Eldrive",b:"Eldrive"},{n:"PlugPoint",b:"PlugPoint"}],budget:0},db,ei=null,pa=1,pp=null,op=new Set,oi=0,K=0,mapped=0,LV=0,OV=0,PL=0,LB="";
@@ -213,7 +215,7 @@ const oo=e=>{if(e.gamma==null)return;gy=1;shn(Math.max(0,Math.min(100,50+e.gamma
 addEventListener("pointerdown",()=>{if(oa)return;oa=1;try{typeof DeviceOrientationEvent!="undefined"&&DeviceOrientationEvent.requestPermission?DeviceOrientationEvent.requestPermission().then(r=>r=="granted"&&addEventListener("deviceorientation",oo)).catch(()=>{}):addEventListener("deviceorientation",oo)}catch(e){}});
 (function(){try{const x=JSON.parse(localStorage.masina||"null");x&&(S={charges:x.charges||[],stations:x.stations||S.stations,budget:x.budget||0})}catch(e){}
  let F=null;try{F=JSON.parse(localStorage.fbcfg||"null")}catch(e){}F=F||FB;
- if(window.firebase){try{firebase.initializeApp(F);db=firebase.firestore();db.collection("app").doc("masina").onSnapshot(s=>{if(s.exists){const x=s.data();S={charges:x.charges||[],stations:x.stations||S.stations,budget:x.budget||0};try{localStorage.masina=JSON.stringify(S)}catch(e){}rn()}else sv();$("st").textContent="sincronizat ✓"},()=>$("st").textContent="offline")}catch(e){$("st").textContent="eroare Firebase"}}
+ if(window.firebase){try{firebase.initializeApp(F);db=firebase.firestore();const go=()=>db.collection("app").doc("masina").onSnapshot(s=>{if(s.exists){const x=s.data();S={charges:x.charges||[],stations:x.stations||S.stations,budget:x.budget||0};try{localStorage.masina=JSON.stringify(S)}catch(e){}rn()}else sv();$("st").textContent="sincronizat ✓"},()=>$("st").textContent="offline");if(window.HubAuth&&firebase.auth)HubAuth.gate(firebase.auth(),go,"Mașină");else go()}catch(e){$("st").textContent="eroare Firebase"}}
  $("d").valueAsDate=new Date();rn();scene();obs()})();
 </script><script>
 (function(){const g=document.getElementById("grw");let y=null;
